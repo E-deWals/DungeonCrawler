@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class QuestUIController : MonoBehaviour
 {
+    [SerializeField] private InputHandler inputHandler;
+    [SerializeField] private GameObject questContainer;
+
     [Header("Quests")]
     public Transform questListContent;
     public GameObject questEntryPrefab;
@@ -16,6 +19,7 @@ public class QuestUIController : MonoBehaviour
     public Quest testQuest;
     public int testQuestAmount;
     private List<QuestProgress> testQuests = new();
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,5 +58,21 @@ public class QuestUIController : MonoBehaviour
             }
 
         }
+    }
+
+    public void ToggleQuestUI()
+    {
+        questContainer.gameObject.SetActive(!questContainer.activeSelf);
+    }
+
+    private void OnEnable()
+    {
+        
+        inputHandler.onEscape += ToggleQuestUI;
+    }
+
+    private void OnDisable()
+    {
+        inputHandler.onEscape -= ToggleQuestUI;
     }
 }
