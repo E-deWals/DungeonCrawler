@@ -7,6 +7,7 @@ namespace Health
     {
         [SerializeField] Slider healthSlider;
         [SerializeField] HealthContainer health;
+
         public void DisplayHP( float currentHealth, float maxHealth)
         {
             healthSlider.value = currentHealth / maxHealth;
