@@ -67,7 +67,6 @@ public class QuestUIController : MonoBehaviour
 
     private void OnEnable()
     {
-        
         inputHandler.onEscape += ToggleQuestUI;
     }
 
