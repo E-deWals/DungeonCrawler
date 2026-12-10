@@ -13886,7 +13886,7 @@ GameObject:
   - component: {fileID: 1543436959}
   - component: {fileID: 1543436958}
   - component: {fileID: 1543436957}
-  - component: {fileID: 1543436962}
+  - component: {fileID: 1543436963}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -14009,7 +14009,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1543436962
+--- !u!114 &1543436963
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -14018,10 +14018,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1543436956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9ba34a1fa453fb47af150971bb53894, type: 3}
+  m_Script: {fileID: 11500000, guid: d57977309b831724299cc1b25cdc3fb6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  m_EditorClassIdentifier: Assembly-CSharp::PatrolingEnemy
   patrolPoints:
+  - {fileID: 1688613789}
   - {fileID: 1688613789}
 --- !u!1 &1557167653
 GameObject:
