@@ -1,6 +1,6 @@
 namespace FSM
 {
-    public class FSM : State
+    public abstract class FSM : State
     {
         protected State currentState;
 

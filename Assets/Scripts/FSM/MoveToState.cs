@@ -5,14 +5,21 @@ namespace FSM
 {
     public class MoveToState : State
     {
-        protected NavMeshAgent agent;
+        protected NavMeshAgent navMeshAgent;
         private bool followMovingTarget;
 
         public MoveToState(NavMeshAgent navMeshAgent, Blackboard blackboard, bool followMovingTarget = false)
         {
-            this.agent = navMeshAgent;
+            this.navMeshAgent = navMeshAgent;
             this.blackboard = blackboard;
             this.followMovingTarget = followMovingTarget;
+        }
+
+        public override void Enter()
+        {
+            base.Enter();
+            navMeshAgent.speed = blackboard.movementSpeed;
+            Debug.Log("move to state reached");
         }
 
         public override void Step()
@@ -20,26 +27,26 @@ namespace FSM
             if (!followMovingTarget)
             {
                 //static position
-                agent.SetDestination(blackboard.TargetPosition);
+                navMeshAgent.SetDestination(blackboard.targetPosition);
             }
             else
             {
                 //moving position
-                agent.SetDestination(blackboard.player.position);
+                navMeshAgent.SetDestination(blackboard.player.position);
             }
             
             base.Step();
         }
 
-        public bool TargetReahed()
+        public bool TargetReached()
         {
             if (!followMovingTarget)
             {
-                return Vector3.Distance(agent.transform.position, blackboard.TargetPosition) < blackboard.distanceThreshold;
+                return Vector3.Distance(navMeshAgent.transform.position, blackboard.targetPosition) < blackboard.distanceThreshold;
             }
             else
             {
-                return Vector3.Distance(agent.transform.position, blackboard.player.position) < blackboard.distanceThreshold;
+                return Vector3.Distance(navMeshAgent.transform.position, blackboard.player.position) < blackboard.distanceThreshold;
             }
         }
     }

@@ -15,6 +15,7 @@ namespace FSM
         {
             base.Enter();
             startTime = Time.time;
+            Debug.Log("idle state reached");
         }
 
         public bool IdleTimeReached()

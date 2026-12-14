@@ -10,10 +10,10 @@ namespace FSM {
         public Func<bool> condition;
         public State nextState;
 
-        public Transition(Func<bool> Condition, State NextState)
+        public Transition(Func<bool> condition, State nextState)
         {
-            this.condition = Condition;
-            this.nextState = NextState;
+            this.condition = condition;
+            this.nextState = nextState;
         }
     }
 }

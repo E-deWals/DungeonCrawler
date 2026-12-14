@@ -1,6 +1,7 @@
 using UnityEngine;
 
-namespace FSM {
+namespace FSM
+{
     public class AlignToState : State
     {
         private Vector3 targetPosition;
@@ -26,12 +27,14 @@ namespace FSM {
 
             if (!aligningToMovingTarget)
             {
-                SetTarget(blackboard.TargetPosition);
+                SetTarget(blackboard.targetPosition);
             }
             else
             {
                 SetTarget(blackboard.player.position);
             }
+
+            Debug.Log("AlignStateReached");
         }
 
 
@@ -43,5 +46,24 @@ namespace FSM {
 
             rotationsign = Mathf.Sign(Vector3.Dot(transform.right, direction));
         }
+
+        public override void Step()
+        {
+            base.Step();
+
+            if (aligningToMovingTarget)
+            {
+                SetTarget(blackboard.player.position);
+            }
+
+            transform.Rotate(transform.up, rotationsign * blackboard.rotationSpeed * Time.deltaTime);
+        }
+
+        public bool isAlignedWithTarget()
+        {
+            // Dot product close to 1 means the object is almost facing the target direction
+            return Vector3.Dot(transform.forward, direction) >= 0.95f;
+        }
     }
 }
+

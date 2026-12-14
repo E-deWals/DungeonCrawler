@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FSM
 {
-    public abstract class State : MonoBehaviour
+    public abstract class State
     {
         public event Action onEnter;
         public event Action onExit;
