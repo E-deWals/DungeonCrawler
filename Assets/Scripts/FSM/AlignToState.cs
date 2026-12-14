@@ -59,7 +59,7 @@ namespace FSM
             transform.Rotate(transform.up, rotationsign * blackboard.rotationSpeed * Time.deltaTime);
         }
 
-        public bool isAlignedWithTarget()
+        public bool IsAlignedWithTarget()
         {
             // Dot product close to 1 means the object is almost facing the target direction
             return Vector3.Dot(transform.forward, direction) >= 0.95f;

@@ -25,7 +25,7 @@ namespace FSM
             idleState = new IdleState(blackboard);
 
             idleState.transitions.Add(new Transition(idleState.IdleTimeReached, alignToState));
-            alignToState.transitions.Add(new Transition(alignToState.isAlignedWithTarget, moveToState));
+            alignToState.transitions.Add(new Transition(alignToState.IsAlignedWithTarget, moveToState));
             moveToState.transitions.Add(new Transition(moveToState.TargetReached, idleState));
 
             blackboard.targetPosition = blackboard.patrolPoints[0].position;

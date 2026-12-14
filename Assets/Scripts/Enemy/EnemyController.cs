@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using FSM;
+using UnityEngine.InputSystem.iOS;
 
 public class EnemyController : MonoBehaviour
 {
@@ -28,6 +29,8 @@ public class EnemyController : MonoBehaviour
 
         enemyFSM.patrolFSM.onStartMoving += PlayWalkingAnimation;
         enemyFSM.patrolFSM.onStartIdling += PlayIdleAnimation;
+        enemyFSM.attackFSM.onStartMoving += playRunningAnimation;
+        enemyFSM.attackFSM.onStartIdling += playFightIdleAnimation;
 
         enemyFSM.Enter();
     }
@@ -51,5 +54,15 @@ public class EnemyController : MonoBehaviour
     private void PlayIdleAnimation()
     {
         animator.Play("IdleNormal");
+    }
+
+    private void playRunningAnimation()
+    {
+        animator.Play("RunFWD");
+    }
+
+    private void playFightIdleAnimation()
+    {
+        animator.Play("IdleBattle");
     }
 }
