@@ -23,6 +23,13 @@ namespace FSM
             Debug.Log("move to state reached");
         }
 
+        public override void Exit()
+        {
+            base.Exit();
+            navMeshAgent.ResetPath();
+            navMeshAgent.velocity = Vector3.zero;
+        }
+
         public override void Step()
         {
             if (!followMovingTarget)

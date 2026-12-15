@@ -38,13 +38,15 @@ namespace FSM
 
             alignToTargetState.transitions.Add(new Transition(() =>
             {
-                return IsAttakTargetFound() && alignToTargetState.IsAlignedWithTarget(); 
+                return IsAttakTargetFound() && alignToTargetState.IsAlignedWithTarget();
             }, attackState));
             alignToTargetState.transitions.Add(new Transition(IsAttackTargetLost, chaseState)); 
+
+
             attackState.transitions.Add(new Transition(attackState.FinishedAttacking, alignToTargetState));
 
-            alignToTargetState.transitions.Add(new Transition(IsChaseTargetLost, chaseState)); 
-            alignToTargetState.transitions.Add(new Transition(alignToTargetState.IsAlignedWithTarget, attackState)); 
+            alignToTargetState.transitions.Add(new Transition(IsChaseTargetLost, chaseState));
+            alignToTargetState.transitions.Add(new Transition(alignToTargetState.IsAlignedWithTarget, attackState));
 
             chaseState.transitions.Add(new Transition(IsAttakTargetFound, alignToTargetState));
             chaseState.transitions.Add(new Transition(IsChaseTargetLost, seekIdleState));

@@ -29,8 +29,9 @@ public class EnemyController : MonoBehaviour
 
         enemyFSM.patrolFSM.onStartMoving += PlayWalkingAnimation;
         enemyFSM.patrolFSM.onStartIdling += PlayIdleAnimation;
-        enemyFSM.attackFSM.onStartMoving += playRunningAnimation;
-        enemyFSM.attackFSM.onStartIdling += playFightIdleAnimation;
+        enemyFSM.attackFSM.onStartMoving += PlayRunningAnimation;
+        enemyFSM.attackFSM.onStartIdling += PlayFightIdleAnimation;
+        enemyFSM.attackFSM.onStartAttacking += PlayFightAnimation;
 
         enemyFSM.Enter();
     }
@@ -56,13 +57,18 @@ public class EnemyController : MonoBehaviour
         animator.Play("IdleNormal");
     }
 
-    private void playRunningAnimation()
+    private void PlayRunningAnimation()
     {
         animator.Play("RunFWD");
     }
 
-    private void playFightIdleAnimation()
+    private void PlayFightIdleAnimation()
     {
         animator.Play("IdleBattle");
+    }
+
+    private void PlayFightAnimation()
+    {
+        animator.Play("Attack02");
     }
 }

@@ -1,3 +1,4 @@
+using Health;
 using System;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ namespace FSM
         {
             this.transform = transform;
             this.target = target;
-            this.blackboard = blackBoard;
+            blackboard = blackBoard;
         }
 
         public override void Enter()
@@ -23,12 +24,20 @@ namespace FSM
             attackStartTime = Time.time;
             onAttack?.Invoke();
             //add attacking mechanics here?
-            Debug.Log(transform.gameObject.name + " is attacking " + target.gameObject.name);
+            Physics.OverlapSphere(transform.position, blackboard.attackRange);
+            foreach (Collider collider in Physics.OverlapSphere(transform.position, blackboard.attackRange))
+            {
+                if (collider.gameObject.TryGetComponent(out HealthContainer healthContainer))
+                {
+                    Debug.Log(collider.gameObject.name);
+                    healthContainer.CurrentHealth = healthContainer.CurrentHealth -= blackboard.attackDamage;
+                } 
+            }
+            Debug.Log("is Attacking");
         }
 
         public bool FinishedAttacking()
         {
-            Debug.Log("attack finished");
             return Time.time > attackStartTime + blackboard.attackInterval;
         }
     }

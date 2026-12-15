@@ -14,6 +14,9 @@ namespace FSM
 
 
         [Header("Attacking")]
+        [Tooltip("Damage the enemy does per attack")]
+        public float attackDamage;
+
         [Tooltip("Time between attacks")]
         public float attackInterval = 0.5f;
 
