@@ -8,6 +8,7 @@ public enum EnemyMode
 }
 public class EnemyModeController : MonoBehaviour
 {
+    
     public static float alertTime = 0f;
     [SerializeField] private float alertDuration = 60f;
     private static EnemyMode enemyMode;
@@ -22,7 +23,7 @@ public class EnemyModeController : MonoBehaviour
             if (value != enemyMode)
             {
                 enemyMode = value;
-
+                onEnemyModeChanged?.Invoke(value);
             }
         }
         get => enemyMode;
@@ -32,14 +33,16 @@ public class EnemyModeController : MonoBehaviour
 
     private void Update()
     {
-        if (enemyMode == EnemyMode.ALERT)
+        if (EnemyMode == EnemyMode.ALERT)
         {
             if (alertTime < alertDuration)
             {
                 alertTime += Time.deltaTime;
+                Debug.Log("enemy mode alert");
                 if (alertTime > alertDuration)
                 {
-                    enemyMode = EnemyMode.NORMAL;
+                    EnemyMode = EnemyMode.NORMAL;
+                    Debug.Log("enemy mode back to normal");
                 }
             }
         }
@@ -49,7 +52,7 @@ public class EnemyModeController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            enemyMode = EnemyMode.ALERT;
+            EnemyMode = EnemyMode.ALERT;
         }
     }
 
@@ -57,7 +60,7 @@ public class EnemyModeController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            enemyMode = EnemyMode.ALERT;
+            EnemyMode = EnemyMode.ALERT;
         }
     }
 }
