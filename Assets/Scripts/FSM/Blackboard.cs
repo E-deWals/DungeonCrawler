@@ -9,6 +9,9 @@ namespace FSM
         [Tooltip("player for the enemy to chase")]
         public Transform player;
 
+        [Tooltip("Player layer for attacking")]
+        public LayerMask PlayerLayer;
+
         [Tooltip("The transform of the FSM owner (get's added by code don't touch)")]
         public Transform stateOwnerTransform;
 

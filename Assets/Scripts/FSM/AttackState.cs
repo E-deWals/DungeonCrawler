@@ -1,5 +1,6 @@
 using Health;
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace FSM
@@ -25,7 +26,7 @@ namespace FSM
             onAttack?.Invoke();
             //add attacking mechanics here?
             Physics.OverlapSphere(transform.position, blackboard.attackRange);
-            foreach (Collider collider in Physics.OverlapSphere(transform.position, blackboard.attackRange))
+            foreach (Collider collider in Physics.OverlapSphere(transform.position, blackboard.attackRange, blackboard.PlayerLayer))
             {
                 if (collider.gameObject.TryGetComponent(out HealthContainer healthContainer))
                 {

@@ -69,7 +69,7 @@ namespace FSM
             alignToTargetState.onEnter += () => { onStartIdling?.Invoke(); };
             chaseState.onEnter += () => { onStartMoving?.Invoke(); };
             seekIdleState.onEnter += () => { onStartIdling?.Invoke(); };
-            alignToTargetState.onEnter += () => { onStartAttacking?.Invoke(); };
+            attackState.onEnter += () => { onStartAttacking?.Invoke(); };
             alignToNextSeekPositionState.onEnter += () => { onStartIdling?.Invoke(); };
         }
 

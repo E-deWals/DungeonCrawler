@@ -38,10 +38,5 @@ namespace Health
                 return currentHealth;
             }
         }
-
-        public void ChangeHealth(float value)
-        {
-            CurrentHealth += value;
-        }
     }
 }
