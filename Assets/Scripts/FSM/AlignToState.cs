@@ -33,8 +33,6 @@ namespace FSM
             {
                 SetTarget(blackboard.player.position);
             }
-
-            Debug.Log("AlignStateReached");
         }
 
 

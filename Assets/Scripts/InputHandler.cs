@@ -12,17 +12,21 @@ public class InputHandler : MonoBehaviour
     private InputAction moveAction;
     private InputAction rightMouseButton;
     private InputAction escape;
+    private InputAction attack;
 
     public event Action onEscape;
     public event Action<Vector2> onMove;
+    public event Action onAttack;
 
     private void Start()
     {
         moveAction = InputSystem.actions.FindAction("Move");
         rightMouseButton = InputSystem.actions.FindAction("RMB");
         escape = InputSystem.actions.FindAction("ESC");
+        attack = InputSystem.actions.FindAction("Attack");
 
         escape.performed += EscapePressed;
+        attack.performed += AttackPressed;
 
     }
 
@@ -48,6 +52,11 @@ public class InputHandler : MonoBehaviour
     private void EscapePressed(InputAction.CallbackContext context)
     {
         onEscape?.Invoke();
+    }
+
+    private void AttackPressed(InputAction.CallbackContext context)
+    {
+        onAttack?.Invoke();
     }
 
     

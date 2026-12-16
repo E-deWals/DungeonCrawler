@@ -20,7 +20,6 @@ namespace FSM
         {
             base.Enter();
             navMeshAgent.speed = blackboard.movementSpeed;
-            Debug.Log("move to state reached");
         }
 
         public override void Exit()

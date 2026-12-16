@@ -38,11 +38,9 @@ public class EnemyModeController : MonoBehaviour
             if (alertTime < alertDuration)
             {
                 alertTime += Time.deltaTime;
-                Debug.Log("enemy mode alert");
                 if (alertTime > alertDuration)
                 {
                     EnemyMode = EnemyMode.NORMAL;
-                    Debug.Log("enemy mode back to normal");
                 }
             }
         }

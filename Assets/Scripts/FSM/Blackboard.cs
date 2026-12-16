@@ -15,6 +15,11 @@ namespace FSM
         [Tooltip("The transform of the FSM owner (get's added by code don't touch)")]
         public Transform stateOwnerTransform;
 
+        [Tooltip("Xp the player gains upon enemy death")]
+        public int xpOnDeath;
+
+        [Tooltip("time before gameobject destroys after death")]
+        public float deathTime;
 
         [Header("Attacking")]
         [Tooltip("Damage the enemy does per attack")]

@@ -60,7 +60,8 @@ public class EnemyAnimationController : MonoBehaviour
 
     private void PlayDeathAnimation()
     {
-        animator.Play("Die");
+        animator.SetBool("isRunning", false);
+        animator.SetBool("isDying", true);
     }
 
     private void PlayHurtAnimation(float currentHealth, float maxHealth)

@@ -24,8 +24,6 @@ namespace FSM
             base.Enter();
             attackStartTime = Time.time;
             onAttack?.Invoke();
-            //add attacking mechanics here?
-            Physics.OverlapSphere(transform.position, blackboard.attackRange);
             foreach (Collider collider in Physics.OverlapSphere(transform.position, blackboard.attackRange, blackboard.PlayerLayer))
             {
                 if (collider.gameObject.TryGetComponent(out HealthContainer healthContainer))
@@ -34,7 +32,6 @@ namespace FSM
                     healthContainer.CurrentHealth = healthContainer.CurrentHealth -= blackboard.attackDamage;
                 } 
             }
-            Debug.Log("is Attacking");
         }
 
         public bool FinishedAttacking()
