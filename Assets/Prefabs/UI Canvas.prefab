@@ -2469,7 +2469,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5239277280726347099}
   m_Layer: 5
-  m_Name: QuestPage
+  m_Name: QuestUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
