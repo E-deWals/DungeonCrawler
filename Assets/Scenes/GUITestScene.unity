@@ -1266,8 +1266,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.InventoryContainer
   startingItems:
   - {fileID: 11400000, guid: 9cd0feb461f9f2e45bcf3816f50d9a7f, type: 2}
-  - {fileID: 11400000, guid: 9cd0feb461f9f2e45bcf3816f50d9a7f, type: 2}
-  - {fileID: 11400000, guid: 9cd0feb461f9f2e45bcf3816f50d9a7f, type: 2}
 --- !u!114 &1856041772
 MonoBehaviour:
   m_ObjectHideFlags: 0
