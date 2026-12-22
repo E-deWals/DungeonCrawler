@@ -5,11 +5,7 @@ namespace Inventory
 {
     public class ItemIconPresenter : ItemPresenter
     {
-        private Image image;
-        public void Awake()
-        {
-            image = GetComponent<Image>();
-        }
+        [SerializeField] private Image image;
         public override void PresentItem(Item item)
         {
             image.sprite = item.icon;

@@ -101,3 +101,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d37eb79156ab8424e94565d58a20c62c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory.ItemIconPresenter
+  image: {fileID: 7552313379819640004}

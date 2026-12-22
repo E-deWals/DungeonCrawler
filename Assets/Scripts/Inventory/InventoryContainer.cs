@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Unity.VisualScripting;
 
 namespace Inventory
 {
@@ -11,10 +12,10 @@ namespace Inventory
         private List<Item> items;
 
         //public ESortType sortType;
-        public event Action<List<Item>> onItemsChanged;
+        public event Action<Item[]> onItemsChanged;
         public Item[] Items => items.ToArray();
 
-        private void Awake()
+        private void Start()
         {
             GenerateInventory();
         }
@@ -26,19 +27,19 @@ namespace Inventory
             {
                 items.Add(itemData.CreateItem());
             }
-            onItemsChanged?.Invoke(items);
+            onItemsChanged?.Invoke(Items);
         }
 
         public void AddItem(Item item)
         {
             items.Add(item);
-            onItemsChanged?.Invoke(items);
+            onItemsChanged?.Invoke(Items);
         }
 
         public void RemoveItem(Item item)
         {
             items.Remove(item);
-            onItemsChanged?.Invoke(items);
+            onItemsChanged?.Invoke(Items);
         }
     }
 }
